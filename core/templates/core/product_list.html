@@ -1,0 +1,59 @@
+{% extends 'core/layout.html' %}
+
+{% block title %}
+    Product List
+{% endblock %}
+
+
+{% block content %}
+    <h1 class="text-center">Products</h1>
+    <div class="table-responsive">
+        <table class="table tablebordered table-striped text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Product ID</th>
+                    <th>Product Name</th>
+                    <th>SKU</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total Amount (N)</th>
+                    <th>Supplier</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>            
+                {% for product in products %}
+                    <tr>
+                        <td>
+                            {{product.product_id}}
+                        </td>
+                        <td>
+                            {{product.name}}
+                        </td>
+                        <td>
+                            {{product.sku}}
+                        </td>
+                        <td>
+                            {{product.price}}
+                        </td>
+                        <td>
+                            {{product.quantity}}
+                        </td>                    
+                        <td>
+                            {{product.total_price}}
+                        </td>
+                        <td>
+                            {{product.supplier}}
+                        </td>
+                        <td>
+                            <a href="{% url 'product_update' product.product_id%}" class="text-warning">Update</a>
+                            <a href="{% url 'product_delete' product.product_id%}" class="text-danger">Delete</a>
+                        </td>
+                    </tr>
+                {% endfor %}                
+            </tbody>
+        </table>
+    </div>
+{% endblock content %}
+    
+    
